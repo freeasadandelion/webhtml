@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术博客 - 科技与创新</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="news.html">科技新闻</a></li>
+                    <li class="nav-item"><a href="products.html">创新产品</a></li>
+                    <li class="nav-item active"><a href="blog.html">技术博客</a></li>
+                    <li class="nav-item"><a href="about.html">关于我们</a></li>
+                    <li class="nav-item"><a href="contact.html">联系我们</a></li>
+                    <li class="nav-item"><a href="admin.html" class="admin-btn">管理</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>技术博客</h1>
+            <p>深入解析前沿技术原理与应用实践</p>
+        </div>
+    </section>
+
+    <!-- 博客内容 -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-layout">
+                <!-- 主内容区 -->
+                <main class="blog-main">
+                    <!-- 博客文章1 -->
+                    <article class="blog-post" id="article1">
+                        <div class="post-header">
+                            <div class="post-category ai">人工智能</div>
+                            <h2>GPT-4技术解析：多模态AI的突破性进展</h2>
+                            <div class="post-meta">
+                                <span><i class="far fa-user"></i> 作者：张明</span>
+                                <span><i class="far fa-calendar"></i> 2025年1月10日</span>
+                                <span><i class="far fa-clock"></i> 阅读时间：8分钟</span>
+                                <span><i class="far fa-eye"></i> 2,548浏览</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-image">
+                            <img src="images/blog1.jpg" alt="GPT-4技术解析">
+                        </div>
+                        
+                        <div class="post-content">
+                            <h3>引言</h3>
+                            <p>OpenAI最新发布的GPT-4模型在多模态理解和生成能力上实现了重大突破，不仅在文本处理方面超越了前代，还能处理图像、语音等多种模态信息。本文将从技术架构、训练方法和应用前景三个方面深入解析GPT-4的创新之处。</p>
+                            
+                            <h3>技术架构创新</h3>
+                            <p>GPT-4采用了全新的混合专家模型(MoE)架构，参数量达到1.8万亿，但通过稀疏激活机制，每次推理只激活约1000亿参数。这种设计在保持模型能力的同时显著降低了计算成本。</p>
+                            
+                            <div class="code-block">
+                                <pre><code># GPT-4混合专家模型示例
+class GPT4MoE(nn.Module):
+    def __init__(self, num_experts=16, capacity_factor=1.0):
+        super().__init__()
+        self.experts = nn.ModuleList([Expert() for _ in range(num_experts)])
+        self.gate = nn.Linear(d_model, num_experts)
+    
+    def forward(self, x):
+        gate_logits = self.gate(x)
+        weights = F.softmax(gate_logits, dim=-1)
+        expert_indices = torch.topk(weights, k=2, dim=-1)[1]
+        output = sum(self.experts[i](x) for i in expert_indices)
+        return output</code></pre>
+                            </div>
+                            
+                            <h3>多模态能力</h3>
+                            <p>GPT-4的最大突破在于多模态处理能力。模型可以同时处理文本和图像输入，理解图像中的内容并生成相关描述。例如，给出一张科技产品图片，GPT-4可以识别产品类型、功能特点，并生成详细的评测报告。</p>
+                            
+                            <h3>训练方法改进</h3>
+                            <p>GPT-4采用了分阶段训练策略：首先在大量文本数据上预训练，然后在多模态数据上微调。训练过程中使用了人类反馈强化学习(RLHF)技术，显著提升了模型的输出质量和安全性。</p>
+                            
+                            <h3>应用前景</h3>
+                            <p>GPT-4的多模态能力为许多应用场景带来新可能：</p>
+                            <ul>
+                                <li><strong>智能教育</strong>: 根据学生上传的解题图片提供个性化指导</li>
+                                <li><strong>医疗诊断</strong>: 分析医学影像并生成诊断报告</li>
+                                <li><strong>创意设计</strong>: 根据草图生成完整设计方案</li>
+                                <li><strong>科研辅助</strong>: 分析实验数据图表并生成研究报告</li>
+                            </ul>
+                            
+                            <h3>结论</h3>
+                            <p>GPT-4代表了多模态AI的重要进步，其混合专家架构和多模态能力为通用人工智能的发展指明了方向。随着技术不断完善，多模态AI将在更多领域发挥重要作用。</p>
+                        </div>
+                        
+                        <div class="post-tags">
+                            <span class="tag-label">标签:</span>
+                            <a href="#" class="tag">人工智能</a>
+                            <a href="#" class="tag">GPT-4</a>
+                            <a href="#" class="tag">多模态AI</a>
+                            <a href="#" class="tag">深度学习</a>
+                        </div>
+                        
+                        <div class="post-actions">
+                            <button class="action-btn like-btn" data-post="article1">
+                                <i class="far fa-thumbs-up"></i> 点赞 <span class="count">248</span>
+                            </button>
+                            <button class="action-btn bookmark-btn" data-post="article1">
+                                <i class="far fa-bookmark"></i> 收藏
+                            </button>
+                            <button class="action-btn share-btn">
+                                <i class="fas fa-share-alt"></i> 分享
+                            </button>
+                        </div>
+                        
+                        <!-- 评论区域 -->
+                        <div class="comments-section">
+                            <h3>评论 (42)</h3>
+                            <form class="comment-form" id="comment-form-1">
+                                <textarea placeholder="写下您的评论..." rows="3" required></textarea>
+                                <div class="form-row">
+                                    <input type="text" placeholder="您的姓名" required>
+                                    <input type="email" placeholder="您的邮箱" required>
+                                    <button type="submit" class="btn">提交评论</button>
+                                </div>
+                            </form>
+                            
+                            <div class="comments-list">
+                                <div class="comment">
+                                    <div class="comment-header">
+                                        <div class="comment-author">
+                                            <img src="images/avatar1.jpg" alt="用户头像">
+                                            <div>
+                                                <h4>王伟</h4>
+                                                <span>2小时前</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="comment-content">
+                                        <p>非常好的文章！对GPT-4的多模态架构解释得很清楚，期待看到更多实际应用案例。</p>
+                                    </div>
+                                    <div class="comment-actions">
+                                        <button class="reply-btn">回复</button>
+                                        <button class="like-btn"><i class="far fa-thumbs-up"></i> 12</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="comment">
+                                    <div class="comment-header">
+                                        <div class="comment-author">
+                                            <img src="images/avatar2.jpg" alt="用户头像">
+                                            <div>
+                                                <h4>李娜</h4>
+                                                <span>5小时前</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="comment-content">
+                                        <p>混合专家模型的设计很巧妙，既保持了模型能力又控制了计算成本，这是大规模模型发展的一个重要方向。</p>
+                                    </div>
+                                    <div class="comment-actions">
+                                        <button class="reply-btn">回复</button>
+                                        <button class="like-btn"><i class="far fa-thumbs-up"></i> 8</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 博客文章2（简短版） -->
+                    <article class="blog-post" id="article2">
+                        <div class="post-header">
+                            <div class="post-category quantum">量子计算</div>
+                            <h2>量子霸权时代：谷歌最新量子处理器解析</h2>
+                            <div class="post-meta">
+                                <span><i class="far fa-user"></i> 作者：刘洋</span>
+                                <span><i class="far fa-calendar"></i> 2025年1月8日</span>
+                                <span><i class="far fa-clock"></i> 阅读时间：6分钟</span>
+                                <span><i class="far fa-eye"></i> 1,892浏览</span>
+                            </div>
+                        </div>
+                        
+                        <div class="post-content">
+                            <p>谷歌最新发布的Sycamore 2.0量子处理器在量子比特数量和纠错能力上取得重大突破，标志着量子计算正从实验室走向实际应用...</p>
+                            <a href="blog.html#article2" class="read-more">阅读全文</a>
+                        </div>
+                    </article>
+                </main>
+                
+                <!-- 侧边栏 -->
+                <aside class="blog-sidebar">
+                    <!-- 搜索框 -->
+                    <div class="sidebar-widget">
+                        <h3>搜索文章</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索关键词...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- 分类 -->
+                    <div class="sidebar-widget">
+                        <h3>文章分类</h3>
+                        <ul class="category-list">
+                            <li><a href="#">人工智能 <span class="count">28</span></a></li>
+                            <li><a href="#">量子计算 <span class="count">12</span></a></li>
+                            <li><a href="#">生物科技 <span class="count">15</span></a></li>
+                            <li><a href="#">太空探索 <span class="count">9</span></a></li>
+                            <li><a href="#">绿色能源 <span class="count">18</span></a></li>
+                            <li><a href="#">区块链 <span class="count">7</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 热门文章 -->
+                    <div class="sidebar-widget">
+                        <h3>热门文章</h3>
+                        <div class="popular-posts">
+                            <div class="popular-post">
+                                <div class="popular-image">
+                                    <img src="images/popular1.jpg" alt="热门文章">
+                                </div>
+                                <div class="popular-content">
+                                    <h4><a href="#">固态电池技术全面解析</a></h4>
+                                    <span><i class="far fa-eye"></i> 3,245浏览</span>
+                                </div>
+                            </div>
+                            
+                            <div class="popular-post">
+                                <div class="popular-image">
+                                    <img src="images/popular2.jpg" alt="热门文章">
+                                </div>
+                                <div class="popular-content">
+                                    <h4><a href="#">神经形态计算：下一代AI硬件</a></h4>
+                                    <span><i class="far fa-eye"></i> 2,876浏览</span>
+                                </div>
+                            </div>
+                            
+                            <div class="popular-post">
+                                <div class="popular-image">
+                                    <img src="images/popular3.jpg" alt="热门文章">
+                                </div>
+                                <div class="popular-content">
+                                    <h4><a href="#">CRISPR基因编辑最新进展</a></h4>
+                                    <span><i class="far fa-eye"></i> 2,543浏览</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 标签云 -->
+                    <div class="sidebar-widget">
+                        <h3>标签云</h3>
+                        <div class="tag-cloud">
+                            <a href="#" class="tag">AI</a>
+                            <a href="#" class="tag">机器学习</a>
+                            <a href="#" class="tag">深度学习</a>
+                            <a href="#" class="tag">神经网络</a>
+                            <a href="#" class="tag">量子计算</a>
+                            <a href="#" class="tag">区块链</a>
+                            <a href="#" class="tag">物联网</a>
+                            <a href="#" class="tag">5G</a>
+                            <a href="#" class="tag">自动驾驶</a>
+                            <a href="#" class="tag">机器人</a>
+                            <a href="#" class="tag">新能源</a>
+                            <a href="#" class="tag">基因编辑</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 作者信息 -->
+                    <div class="sidebar-widget author-widget">
+                        <div class="author-avatar">
+                            <img src="images/author.jpg" alt="作者">
+                        </div>
+                        <h3>张明</h3>
+                        <p>AI研究员，专注于人工智能和多模态学习研究，在顶级会议发表论文20余篇。</p>
+                        <div class="author-social">
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（与首页相同） -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </div>
+                    <p>探索前沿科技，关注创新突破，共建智能未来。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news.html">科技新闻</a></li>
+                        <li><a href="products.html">创新产品</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>资源</h3>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="admin.html">后台管理</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>订阅资讯</h3>
+                    <p>订阅我们的科技资讯，获取最新技术动态</p>
+                    <form class="subscribe-form" id="subscribe-form-blog">
+                        <input type="email" placeholder="输入您的邮箱" required>
+                        <button type="submit" class="btn">订阅</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 科技与创新网站. 课程大作业 | 学生姓名：张三 | 学号：20230312001</p>
+                <p>本网站为《前端开发技术》课程大作业作品</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript文件 -->
+    <script src="lib/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/blog.js"></script>
+</body>
+</html>

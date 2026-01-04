@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - 科技与创新</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- 导航栏 -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="news.html">科技新闻</a></li>
+                    <li class="nav-item"><a href="products.html">创新产品</a></li>
+                    <li class="nav-item"><a href="blog.html">技术博客</a></li>
+                    <li class="nav-item"><a href="about.html">关于我们</a></li>
+                    <li class="nav-item"><a href="contact.html">联系我们</a></li>
+                    <li class="nav-item active"><a href="admin.html" class="admin-btn">管理</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 管理页面内容 -->
+    <section class="admin-section">
+        <div class="container">
+            <!-- 登录表单（默认显示） -->
+            <div id="login-form" class="login-form-container">
+                <div class="login-box">
+                    <h2><i class="fas fa-lock"></i> 管理员登录</h2>
+                    <form id="admin-login-form">
+                        <div class="form-group">
+                            <label for="admin-username">用户名</label>
+                            <input type="text" id="admin-username" placeholder="输入用户名" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">密码</label>
+                            <input type="password" id="admin-password" placeholder="输入密码" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn login-btn">登录</button>
+                        </div>
+                        <div class="login-note">
+                            <p>测试账号: admin / password123</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 管理面板（登录后显示） -->
+            <div id="admin-panel" class="admin-panel" style="display: none;">
+                <!-- 管理头部 -->
+                <div class="admin-header">
+                    <h2><i class="fas fa-cogs"></i> 网站管理面板</h2>
+                    <div class="admin-user">
+                        <span>欢迎，<strong id="current-user">管理员</strong></span>
+                        <button id="logout-btn" class="btn logout-btn">退出登录</button>
+                    </div>
+                </div>
+
+                <!-- 管理导航 -->
+                <div class="admin-nav">
+                    <button class="admin-nav-btn active" data-tab="dashboard">仪表盘</button>
+                    <button class="admin-nav-btn" data-tab="articles">文章管理</button>
+                    <button class="admin-nav-btn" data-tab="products">产品管理</button>
+                    <button class="admin-nav-btn" data-tab="users">用户管理</button>
+                    <button class="admin-nav-btn" data-tab="messages">消息管理</button>
+                    <button class="admin-nav-btn" data-tab="settings">系统设置</button>
+                </div>
+
+                <!-- 仪表盘 -->
+                <div id="dashboard-tab" class="admin-tab active">
+                    <h3>网站概况</h3>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="article-count">156</div>
+                                <div class="stat-label">文章总数</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="product-count">42</div>
+                                <div class="stat-label">产品总数</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="user-count">2,548</div>
+                                <div class="stat-label">注册用户</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="message-count">89</div>
+                                <div class="stat-label">未读消息</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activities">
+                        <h3>最近活动</h3>
+                        <table class="activity-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>用户</th>
+                                    <th>活动</th>
+                                    <th>详情</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2025-01-15 14:30</td>
+                                    <td>张明</td>
+                                    <td>发布文章</td>
+                                    <td>《GPT-4技术解析》已发布</td>
+                                </tr>
+                                <tr>
+                                    <td>2025-01-15 11:20</td>
+                                    <td>李娜</td>
+                                    <td>添加产品</td>
+                                    <td>华为Mate X5已上架</td>
+                                </tr>
+                                <tr>
+                                    <td>2025-01-14 16:45</td>
+                                    <td>王伟</td>
+                                    <td>用户注册</td>
+                                    <td>新用户"科技爱好者"注册</td>
+                                </tr>
+                                <tr>
+                                    <td>2025-01-14 09:15</td>
+                                    <td>系统</td>
+                                    <td>数据备份</td>
+                                    <td>网站数据自动备份完成</td>
+                                </tr>
+                                <tr>
+                                    <td>2025-01-13 18:30</td>
+                                    <td>刘洋</td>
+                                    <td>更新设置</td>
+                                    <td>网站主题颜色已更新</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 文章管理 -->
+                <div id="articles-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h3>文章管理</h3>
+                        <button class="btn add-btn" id="add-article-btn">
+                            <i class="fas fa-plus"></i> 添加文章
+                        </button>
+                    </div>
+
+                    <!-- 文章列表 -->
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>标题</th>
+                                    <th>分类</th>
+                                    <th>作者</th>
+                                    <th>发布日期</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="articles-table-body">
+                                <!-- 文章数据将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 添加/编辑文章表单 -->
+                    <div id="article-form-modal" class="modal">
+                        <div class="modal-content">
+                            <span class="close-modal">&times;</span>
+                            <h3 id="article-form-title">添加新文章</h3>
+                            <form id="article-form">
+                                <input type="hidden" id="article-id">
+                                
+                                <div class="form-group">
+                                    <label for="article-title">文章标题 *</label>
+                                    <input type="text" id="article-title" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-category">分类 *</label>
+                                    <select id="article-category" required>
+                                        <option value="">选择分类</option>
+                                        <option value="ai">人工智能</option>
+                                        <option value="quantum">量子计算</option>
+                                        <option value="biotech">生物科技</option>
+                                        <option value="space">太空探索</option>
+                                        <option value="energy">绿色能源</option>
+                                        <option value="blockchain">区块链</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-author">作者 *</label>
+                                    <input type="text" id="article-author" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-content">内容 *</label>
+                                    <textarea id="article-content" rows="8" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-status">状态</label>
+                                    <select id="article-status">
+                                        <option value="published">已发布</option>
+                                        <option value="draft">草稿</option>
+                                        <option value="pending">待审核</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="article-image">封面图片URL</label>
+                                    <input type="text" id="article-image" placeholder="https://example.com/image.jpg">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn save-btn">保存文章</button>
+                                    <button type="button" class="btn cancel-btn">取消</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 产品管理 -->
+                <div id="products-tab" class="admin-tab">
+                    <div class="tab-header">
+                        <h3>产品管理</h3>
+                        <button class="btn add-btn" id="add-product-btn">
+                            <i class="fas fa-plus"></i> 添加产品
+                        </button>
+                    </div>
+
+                    <!-- 产品列表 -->
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>产品名称</th>
+                                    <th>类别</th>
+                                    <th>价格</th>
+                                    <th>库存</th>
+                                    <th>上架时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <!-- 产品数据将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 添加/编辑产品表单 -->
+                    <div id="product-form-modal" class="modal">
+                        <div class="modal-content">
+                            <span class="close-modal">&times;</span>
+                            <h3 id="product-form-title">添加新产品</h3>
+                            <form id="product-form">
+                                <input type="hidden" id="product-id">
+                                
+                                <div class="form-group">
+                                    <label for="product-name">产品名称 *</label>
+                                    <input type="text" id="product-name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-category">类别 *</label>
+                                    <select id="product-category" required>
+                                        <option value="">选择类别</option>
+                                        <option value="consumer">消费电子</option>
+                                        <option value="health">医疗健康</option>
+                                        <option value="energy">能源环保</option>
+                                        <option value="transport">交通出行</option>
+                                        <option value="robotics">机器人</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-price">价格 *</label>
+                                    <input type="number" id="product-price" step="0.01" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-stock">库存数量</label>
+                                    <input type="number" id="product-stock" value="0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-description">产品描述 *</label>
+                                    <textarea id="product-description" rows="5" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-features">产品特点 (每行一个)</label>
+                                    <textarea id="product-features" rows="3" placeholder="特点1&#10;特点2&#10;特点3"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product-image">产品图片URL</label>
+                                    <input type="text" id="product-image" placeholder="https://example.com/product.jpg">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn save-btn">保存产品</button>
+                                    <button type="button" class="btn cancel-btn">取消</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 用户管理 -->
+                <div id="users-tab" class="admin-tab">
+                    <h3>用户管理</h3>
+                    
+                    <!-- 用户搜索和过滤 -->
+                    <div class="filter-bar">
+                        <div class="search-box">
+                            <input type="text" id="user-search" placeholder="搜索用户...">
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="filter-options">
+                            <select id="user-role-filter">
+                                <option value="">所有角色</option>
+                                <option value="admin">管理员</option>
+                                <option value="editor">编辑</option>
+                                <option value="author">作者</option>
+                                <option value="user">普通用户</option>
+                            </select>
+                            <select id="user-status-filter">
+                                <option value="">所有状态</option>
+                                <option value="active">活跃</option>
+                                <option value="inactive">未激活</option>
+                                <option value="banned">已禁用</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 用户列表 -->
+                    <div class="data-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>用户名</th>
+                                    <th>邮箱</th>
+                                    <th>角色</th>
+                                    <th>注册时间</th>
+                                    <th>最后登录</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <!-- 用户数据将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 消息管理 -->
+                <div id="messages-tab" class="admin-tab">
+                    <h3>消息管理</h3>
+                    
+                    <!-- 消息列表 -->
+                    <div class="messages-list">
+                        <!-- 消息将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+
+                <!-- 系统设置 -->
+                <div id="settings-tab" class="admin-tab">
+                    <h3>系统设置</h3>
+                    
+                    <form id="settings-form">
+                        <div class="settings-group">
+                            <h4><i class="fas fa-globe"></i> 网站设置</h4>
+                            <div class="form-group">
+                                <label for="site-name">网站名称</label>
+                                <input type="text" id="site-name" value="科技与创新">
+                            </div>
+                            <div class="form-group">
+                                <label for="site-description">网站描述</label>
+                                <textarea id="site-description" rows="3">探索前沿科技，关注创新突破，共建智能未来。</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="site-keywords">网站关键词</label>
+                                <input type="text" id="site-keywords" value="科技,创新,人工智能,量子计算,生物科技">
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h4><i class="fas fa-palette"></i> 外观设置</h4>
+                            <div class="form-group">
+                                <label for="primary-color">主题颜色</label>
+                                <input type="color" id="primary-color" value="#0066cc">
+                            </div>
+                            <div class="form-group">
+                                <label for="logo-url">Logo URL</label>
+                                <input type="text" id="logo-url" value="images/logo.png">
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h4><i class="fas fa-bell"></i> 通知设置</h4>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="email-notifications" checked>
+                                <label for="email-notifications">启用邮件通知</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="new-user-notification" checked>
+                                <label for="new-user-notification">新用户注册通知</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="new-comment-notification">
+                                <label for="new-comment-notification">新评论通知</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn save-btn">保存设置</button>
+                            <button type="button" class="btn reset-btn">恢复默认</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（与首页相同） -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </div>
+                    <p>探索前沿科技，关注创新突破，共建智能未来。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news.html">科技新闻</a></li>
+                        <li><a href="products.html">创新产品</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>资源</h3>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="admin.html">后台管理</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>订阅资讯</h3>
+                    <p>订阅我们的科技资讯，获取最新技术动态</p>
+                    <form class="subscribe-form" id="subscribe-form-admin">
+                        <input type="email" placeholder="输入您的邮箱" required>
+                        <button type="submit" class="btn">订阅</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 科技与创新网站. 课程大作业 | 学生姓名：张三 | 学号：20230312001</p>
+                <p>本网站为《前端开发技术》课程大作业作品</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript文件 -->
+    <script src="lib/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

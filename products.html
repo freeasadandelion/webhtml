@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创新产品 - 科技与创新</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="news.html">科技新闻</a></li>
+                    <li class="nav-item active"><a href="products.html">创新产品</a></li>
+                    <li class="nav-item"><a href="blog.html">技术博客</a></li>
+                    <li class="nav-item"><a href="about.html">关于我们</a></li>
+                    <li class="nav-item"><a href="contact.html">联系我们</a></li>
+                    <li class="nav-item"><a href="admin.html" class="admin-btn">管理</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>创新产品</h1>
+            <p>探索改变世界的科技创新产品</p>
+        </div>
+    </section>
+
+    <!-- 产品展示 -->
+    <section class="products-section">
+        <div class="container">
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">全部产品</button>
+                <button class="filter-btn" data-filter="consumer">消费电子</button>
+                <button class="filter-btn" data-filter="health">医疗健康</button>
+                <button class="filter-btn" data-filter="energy">能源环保</button>
+                <button class="filter-btn" data-filter="transport">交通出行</button>
+                <button class="filter-btn" data-filter="robotics">机器人</button>
+            </div>
+            
+            <div class="products-grid">
+                <!-- 产品1 -->
+                <div class="product-card" data-category="consumer">
+                    <div class="product-image">
+                        <img src="images/product1.jpg" alt="折叠屏手机">
+                        <div class="product-badge new">新品</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">消费电子</div>
+                        <h3>华为Mate X5折叠屏手机</h3>
+                        <p>采用新一代铰链技术，实现真正无折痕折叠体验，搭载麒麟9000S芯片，支持卫星通信。</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-expand-alt"></i> 7.8英寸折叠屏</span>
+                            <span><i class="fas fa-camera"></i> 四摄系统</span>
+                            <span><i class="fas fa-battery-full"></i> 4800mAh</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">¥12,999</div>
+                            <button class="btn add-to-cart" data-product="华为Mate X5">加入收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品2 -->
+                <div class="product-card" data-category="health">
+                    <div class="product-image">
+                        <img src="images/product2.jpg" alt="智能健康手表">
+                        <div class="product-badge hot">热门</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">医疗健康</div>
+                        <h3>Apple Watch Series 10健康版</h3>
+                        <p>新增血压监测、血糖趋势预测和心电图功能，为健康管理提供全方位数据支持。</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-heartbeat"></i> 心电图监测</span>
+                            <span><i class="fas fa-tint"></i> 血糖监测</span>
+                            <span><i class="fas fa-moon"></i> 睡眠分析</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">¥4,999</div>
+                            <button class="btn add-to-cart" data-product="Apple Watch Series 10">加入收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品3 -->
+                <div class="product-card" data-category="energy">
+                    <div class="product-image">
+                        <img src="images/product3.jpg" alt="太阳能屋顶">
+                        <div class="product-badge eco">环保</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">能源环保</div>
+                        <h3>Tesla Solar Roof V4</h3>
+                        <p>第四代太阳能屋顶，发电效率提升25%，外观更接近传统瓦片，与家庭储能系统无缝集成。</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-sun"></i> 25%效率提升</span>
+                            <span><i class="fas fa-home"></i> 一体化设计</span>
+                            <span><i class="fas fa-bolt"></i> 家庭储能</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">¥2,500/m²</div>
+                            <button class="btn add-to-cart" data-product="Tesla Solar Roof">加入收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品4 -->
+                <div class="product-card" data-category="transport">
+                    <div class="product-image">
+                        <img src="images/product4.jpg" alt="飞行汽车">
+                        <div class="product-badge future">未来科技</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">交通出行</div>
+                        <h3>小鹏飞行汽车旅航者X3</h3>
+                        <p>垂直起降电动飞行汽车，最大航程100公里，最高时速130km/h，已获适航证。</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-plane"></i> 垂直起降</span>
+                            <span><i class="fas fa-road"></i> 陆空两用</span>
+                            <span><i class="fas fa-charging-station"></i> 纯电驱动</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">¥1,200,000</div>
+                            <button class="btn add-to-cart" data-product="小鹏飞行汽车">加入收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品5 -->
+                <div class="product-card" data-category="robotics">
+                    <div class="product-image">
+                        <img src="images/product5.jpg" alt="人形机器人">
+                        <div class="product-badge ai">AI驱动</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">机器人</div>
+                        <h3>特斯拉Optimus Gen 2</h3>
+                        <p>第二代Optimus人形机器人，行走速度提升30%，手部自由度增加，可执行复杂任务。</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-walking"></i> 5km/h行走</span>
+                            <span><i class="fas fa-hand-paper"></i> 11自由度手</span>
+                            <span><i class="fas fa-brain"></i> FSD AI系统</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">¥200,000</div>
+                            <button class="btn add-to-cart" data-product="Tesla Optimus">加入收藏</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品6 -->
+                <div class="product-card" data-category="consumer">
+                    <div class="product-image">
+                        <img src="images/product6.jpg" alt="AR眼镜">
+                        <div class="product-badge new">新品</div>
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">消费电子</div>
+                        <h3>Apple Vision Pro 2</h3>
+                        <p>第二代空间计算设备，重量减轻40%，分辨率提升至8K，支持全息通话和沉浸式办公。</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-eye"></i> 8K分辨率</span>
+                            <span><i class="fas fa-vr-cardboard"></i> 空间计算</span>
+                            <span><i class="fas fa-weight"></i> 轻40%</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">¥24,999</div>
+                            <button class="btn add-to-cart" data-product="Apple Vision Pro">加入收藏</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 模态框（产品详情） -->
+            <div id="product-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div class="modal-body">
+                        <div class="modal-image">
+                            <img id="modal-img" src="" alt="">
+                        </div>
+                        <div class="modal-info">
+                            <h2 id="modal-title"></h2>
+                            <div id="modal-category" class="modal-category"></div>
+                            <p id="modal-description"></p>
+                            <div class="modal-features" id="modal-features"></div>
+                            <div class="modal-price">价格: <span id="modal-price"></span></div>
+                            <button class="btn buy-now">立即咨询</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品比较表 -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">热门产品对比</h2>
+            <div class="comparison-table-container">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>产品名称</th>
+                            <th>类别</th>
+                            <th>价格</th>
+                            <th>核心技术</th>
+                            <th>上市时间</th>
+                            <th>评分</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>华为Mate X5</td>
+                            <td>消费电子</td>
+                            <td>¥12,999</td>
+                            <td>折叠屏技术</td>
+                            <td>2025.01</td>
+                            <td>4.8/5</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Watch S10</td>
+                            <td>医疗健康</td>
+                            <td>¥4,999</td>
+                            <td>健康监测</td>
+                            <td>2024.09</td>
+                            <td>4.7/5</td>
+                        </tr>
+                        <tr>
+                            <td>Tesla Solar Roof</td>
+                            <td>能源环保</td>
+                            <td>¥2,500/m²</td>
+                            <td>太阳能技术</td>
+                            <td>2025.03</td>
+                            <td>4.6/5</td>
+                        </tr>
+                        <tr>
+                            <td>小鹏飞行汽车</td>
+                            <td>交通出行</td>
+                            <td>¥1,200,000</td>
+                            <td>电动VTOL</td>
+                            <td>2025.06</td>
+                            <td>4.5/5</td>
+                        </tr>
+                        <tr>
+                            <td>Tesla Optimus</td>
+                            <td>机器人</td>
+                            <td>¥200,000</td>
+                            <td>人形机器人</td>
+                            <td>2025.12</td>
+                            <td>4.4/5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（与首页相同） -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </div>
+                    <p>探索前沿科技，关注创新突破，共建智能未来。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news.html">科技新闻</a></li>
+                        <li><a href="products.html">创新产品</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>资源</h3>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="admin.html">后台管理</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>订阅资讯</h3>
+                    <p>订阅我们的科技资讯，获取最新技术动态</p>
+                    <form class="subscribe-form" id="subscribe-form-products">
+                        <input type="email" placeholder="输入您的邮箱" required>
+                        <button type="submit" class="btn">订阅</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 科技与创新网站. 课程大作业 | 学生姓名：张三 | 学号：20230312001</p>
+                <p>本网站为《前端开发技术》课程大作业作品</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript文件 -->
+    <script src="lib/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

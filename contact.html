@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 科技与创新</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html">首页</a></li>
+                    <li class="nav-item"><a href="news.html">科技新闻</a></li>
+                    <li class="nav-item"><a href="products.html">创新产品</a></li>
+                    <li class="nav-item"><a href="blog.html">技术博客</a></li>
+                    <li class="nav-item"><a href="about.html">关于我们</a></li>
+                    <li class="nav-item active"><a href="contact.html">联系我们</a></li>
+                    <li class="nav-item"><a href="admin.html" class="admin-btn">管理</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>联系我们</h1>
+            <p>我们期待与您的交流与合作</p>
+        </div>
+    </section>
+
+    <!-- 联系内容 -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- 联系信息 -->
+                <div class="contact-info">
+                    <h2>联系我们</h2>
+                    <p>如果您有任何问题、建议或合作意向，请随时与我们联系。我们将在24小时内回复您。</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>办公地址</h3>
+                                <p>北京市海淀区中关村科技园创新大厦A座15层</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>联系电话</h3>
+                                <p>+86 10 8888 6666</p>
+                                <p>工作日 9:00-18:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>电子邮箱</h3>
+                                <p>contact@techinnovation.com</p>
+                                <p>support@techinnovation.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-content">
+                                <h3>办公时间</h3>
+                                <p>周一至周五: 9:00 - 18:00</p>
+                                <p>周六: 10:00 - 16:00</p>
+                                <p>周日: 休息</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h3>社交媒体</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-btn wechat">
+                                <i class="fab fa-weixin"></i>
+                                <span>微信</span>
+                            </a>
+                            <a href="#" class="social-btn weibo">
+                                <i class="fab fa-weibo"></i>
+                                <span>微博</span>
+                            </a>
+                            <a href="#" class="social-btn linkedin">
+                                <i class="fab fa-linkedin"></i>
+                                <span>领英</span>
+                            </a>
+                            <a href="#" class="social-btn twitter">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 联系表单 -->
+                <div class="contact-form-container">
+                    <h2>发送消息</h2>
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">姓名 <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" required>
+                            <div class="error-message" id="name-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">邮箱 <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error-message" id="email-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">电话</label>
+                            <input type="tel" id="phone" name="phone">
+                            <div class="error-message" id="phone-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">主题 <span class="required">*</span></label>
+                            <select id="subject" name="subject" required>
+                                <option value="">请选择主题</option>
+                                <option value="general">一般咨询</option>
+                                <option value="tech">技术问题</option>
+                                <option value="cooperation">合作意向</option>
+                                <option value="ad">广告合作</option>
+                                <option value="other">其他</option>
+                            </select>
+                            <div class="error-message" id="subject-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">消息内容 <span class="required">*</span></label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                            <div class="error-message" id="message-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <label for="newsletter">订阅我们的科技资讯</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn submit-btn">发送消息</button>
+                        </div>
+                    </form>
+                    
+                    <!-- 表单提交成功消息 -->
+                    <div id="success-message" class="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>消息发送成功！</h3>
+                        <p>感谢您的联系，我们将在24小时内回复您。</p>
+                        <button id="new-message" class="btn">发送新消息</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 地图 -->
+            <div class="map-section">
+                <h2 class="section-title">我们的位置</h2>
+                <div class="map-container">
+                    <!-- 这里可以嵌入实际的地图API，如高德地图、百度地图等 -->
+                    <div class="map-placeholder">
+                        <div class="map-marker">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <p>北京市海淀区中关村科技园创新大厦A座15层</p>
+                        <div class="map-actions">
+                            <button class="btn map-btn"><i class="fas fa-directions"></i> 路线规划</button>
+                            <button class="btn map-btn"><i class="fas fa-street-view"></i> 街景查看</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 常见问题 -->
+            <div class="faq-section">
+                <h2 class="section-title">常见问题</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>如何投稿科技文章？</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>欢迎投稿！请将文章发送至 editor@techinnovation.com，并附上作者简介和联系方式。我们将在3个工作日内审核并回复。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>网站内容可以转载吗？</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>转载需注明出处并链接回原文。商业用途转载需获得书面授权，请联系 copyright@techinnovation.com。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>如何成为网站会员？</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>在网站注册即可成为普通会员。高级会员可享受更多功能，请在用户中心升级或联系我们咨询。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>有移动App吗？</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>目前我们提供响应式网站，可在手机浏览器获得良好体验。移动App正在开发中，预计2025年第三季度上线。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（与首页相同） -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-microchip"></i>
+                        <span>科技<span class="highlight">创新</span></span>
+                    </div>
+                    <p>探索前沿科技，关注创新突破，共建智能未来。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news.html">科技新闻</a></li>
+                        <li><a href="products.html">创新产品</a></li>
+                        <li><a href="blog.html">技术博客</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>资源</h3>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                        <li><a href="admin.html">后台管理</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>订阅资讯</h3>
+                    <p>订阅我们的科技资讯，获取最新技术动态</p>
+                    <form class="subscribe-form" id="subscribe-form-contact">
+                        <input type="email" placeholder="输入您的邮箱" required>
+                        <button type="submit" class="btn">订阅</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 科技与创新网站. 课程大作业 | 学生姓名：张三 | 学号：20230312001</p>
+                <p>本网站为《前端开发技术》课程大作业作品</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript文件 -->
+    <script src="lib/jquery.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/form-validation.js"></script>
+    <script src="js/contact.js"></script>
+</body>
+</html>
